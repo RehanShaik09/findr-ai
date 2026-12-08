@@ -1,0 +1,663 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user display profile isolated per user ID.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "photoURL": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "createdAt"]
+    },
+    "ItemReport": {
+      "title": "ItemReport",
+      "description": "Public-safe lost or found item report. Private identifying characteristics are stored separately in the private subcollection.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "type": { "type": "string", "enum": ["lost", "found"] },
+        "reporterUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reporterName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "itemName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "description": { "type": "string", "minLength": 10, "maxLength": 1500 },
+        "category": {
+          "type": "string",
+          "enum": [
+            "Electronics",
+            "Watches & Jewelry",
+            "Bags & Luggage",
+            "Cameras & Optics",
+            "Documents & Keys",
+            "Audio & Wearables",
+            "Accessories",
+            "Other"
+          ]
+        },
+        "location": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "locationName": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "locationType": {
+          "type": "string",
+          "enum": ["venue", "transit", "campus", "outdoor", "neighborhood", "other"]
+        },
+        "latitude": { "type": "number", "minimum": -90, "maximum": 90 },
+        "longitude": { "type": "number", "minimum": -180, "maximum": 180 },
+        "geohash": { "type": "string", "minLength": 4, "maxLength": 12, "pattern": "^[0-9b-hjkmnp-z]{4,12}$" },
+        "occurredAt": { "type": "string", "maxLength": 40 },
+        "reportedAt": { "type": "string", "maxLength": 40 },
+        "imageUrl": { "type": "string", "maxLength": 1000 },
+        "images": {
+          "type": "array",
+          "description": "Up to 4 Cloudinary image metadata records containing secure_url, public_id, format, width, and height."
+        },
+        "visualFeatures": { "type": "object" },
+        "hasPrivateCharacteristics": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["open", "matched", "recovered", "closed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "type",
+        "reporterUid",
+        "reporterName",
+        "itemName",
+        "description",
+        "category",
+        "location",
+        "occurredAt",
+        "imageUrl",
+        "hasPrivateCharacteristics",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PrivateReportSecret": {
+      "title": "PrivateReportSecret",
+      "description": "Strictly isolated private identifying characteristics and optional exact private coordinates used solely by the owner and server-side verification workflow.",
+      "type": "object",
+      "properties": {
+        "reportId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reporterUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "privateCharacteristics": { "type": "string", "minLength": 5, "maxLength": 1000 },
+        "exactLatitude": { "type": "number", "minimum": -90, "maximum": 90 },
+        "exactLongitude": { "type": "number", "minimum": -180, "maximum": 180 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reportId", "reporterUid", "privateCharacteristics", "createdAt"]
+    },
+    "UserDeviceToken": {
+      "title": "UserDeviceToken",
+      "description": "Owner-only Firebase Cloud Messaging (FCM) device token registration for push notifications.",
+      "type": "object",
+      "properties": {
+        "deviceId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "token": { "type": "string", "minLength": 20, "maxLength": 512 },
+        "platform": { "type": "string", "enum": ["web", "ios", "android"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["deviceId", "token", "platform", "updatedAt"]
+    },
+    "MatchRecord": {
+      "title": "MatchRecord",
+      "description": "Weighted AI match between a lost report and a found report with 11-status privacy-first workflow, meeting summary, and dual-confirmation handover tracking.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "lostReportId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "foundReportId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "lostOwnerUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "foundOwnerUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "participants": { "type": "array" },
+        "visualScore": { "type": "number" },
+        "descriptionScore": { "type": "number" },
+        "locationScore": { "type": "number" },
+        "temporalScore": { "type": "number" },
+        "overallScore": { "type": "number" },
+        "matchingCharacteristics": { "type": "array" },
+        "locationCompatibility": { "type": "string", "maxLength": 300 },
+        "timeCompatibility": { "type": "string", "maxLength": 300 },
+        "explanation": { "type": "string", "maxLength": 1500 },
+        "confidenceLabel": {
+          "type": "string",
+          "enum": ["High Match Confidence", "Moderate Match Confidence", "Low Match Confidence"]
+        },
+        "verificationStatus": {
+          "type": "string",
+          "enum": ["unverified", "pending", "verified", "rejected"]
+        },
+        "recoveryStatus": {
+          "type": "string",
+          "enum": [
+            "Potential Match",
+            "Contact Requested",
+            "Conversation Active",
+            "Ownership Verification",
+            "Ownership Confirmed",
+            "Meeting Proposed",
+            "Meeting Confirmed",
+            "Awaiting Handover",
+            "Successfully Recovered",
+            "Match Rejected",
+            "Cancelled",
+            "Verification Pending",
+            "Ownership Verified",
+            "Ready for Collection",
+            "Recovered",
+            "Rejected"
+          ]
+        },
+        "matchStatus": {
+          "type": "string",
+          "enum": [
+            "Potential Match",
+            "Confirmed Match",
+            "Rejected",
+            "Closed"
+          ]
+        },
+        "contactRequestStatus": {
+          "type": "string",
+          "enum": [
+            "Not Requested",
+            "Pending",
+            "Accepted",
+            "Declined",
+            "Cancelled"
+          ]
+        },
+        "conversationStatus": {
+          "type": "string",
+          "enum": [
+            "Not Started",
+            "Active",
+            "Completed",
+            "Archived"
+          ]
+        },
+        "recoveryLifecycleStatus": {
+          "type": "string",
+          "enum": [
+            "Pending Verification",
+            "Ownership Verified",
+            "Handover Arranged",
+            "Successfully Recovered"
+          ]
+        },
+        "distanceMeters": { "type": "number", "minimum": 0, "maximum": 1000000 },
+        "searchRadiusMeters": { "type": "number", "minimum": 100, "maximum": 100000 },
+        "humanConfirmedBy": { "type": "string", "maxLength": 128 },
+        "collectionNotes": { "type": "string", "maxLength": 500 },
+        "contactRequestId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "conversationId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "finderVerificationAction": {
+          "type": "string",
+          "enum": [
+            "ownership_confirmed",
+            "request_more_info",
+            "ownership_not_verified",
+            "escalate_human_review"
+          ]
+        },
+        "escalatedForHumanReview": { "type": "boolean" },
+        "finderHandoverConfirmed": { "type": "boolean" },
+        "finderHandoverConfirmedAt": { "type": "string", "maxLength": 40 },
+        "ownerReceiptConfirmed": { "type": "boolean" },
+        "ownerReceiptConfirmedAt": { "type": "string", "maxLength": 40 },
+        "agreedMeetingLocation": { "type": "string", "maxLength": 200 },
+        "agreedMeetingDateTime": { "type": "string", "maxLength": 60 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "lostReportId",
+        "foundReportId",
+        "lostOwnerUid",
+        "foundOwnerUid",
+        "participants",
+        "visualScore",
+        "descriptionScore",
+        "locationScore",
+        "temporalScore",
+        "overallScore",
+        "matchingCharacteristics",
+        "locationCompatibility",
+        "timeCompatibility",
+        "explanation",
+        "confidenceLabel",
+        "verificationStatus",
+        "recoveryStatus",
+        "humanConfirmedBy",
+        "collectionNotes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ContactRequestRecord": {
+      "title": "ContactRequestRecord",
+      "description": "Independent owner-to-finder contact request keyed by matchId to prevent duplicate requests. Acceptance creates a private conversation.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "matchId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "lostReportId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "foundReportId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "lostOwnerUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "foundOwnerUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "participants": { "type": "array" },
+        "itemTitle": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "status": { "type": "string", "enum": ["Pending", "Accepted", "Declined", "Cancelled"] },
+        "initialMessage": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "requestedByUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "respondedByUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "conversationId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "respondedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "matchId",
+        "lostReportId",
+        "foundReportId",
+        "lostOwnerUid",
+        "foundOwnerUid",
+        "participants",
+        "itemTitle",
+        "status",
+        "initialMessage",
+        "requestedByUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ConversationRecord": {
+      "title": "ConversationRecord",
+      "description": "Participant-only anonymous conversation keyed by matchId, created ONLY when the Verified Finder accepts a contact request.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "matchId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "contactRequestId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "lostReportId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "foundReportId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "lostOwnerUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "foundOwnerUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "participants": { "type": "array" },
+        "itemTitle": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "status": { "type": "string", "enum": ["pending", "active", "escalated", "closed", "cancelled"] },
+        "conversationStatus": {
+          "type": "string",
+          "enum": ["Not Started", "Active", "Completed", "Archived"]
+        },
+        "lastMessagePreview": { "type": "string", "maxLength": 200 },
+        "lastMessageAt": { "type": "string", "format": "date-time" },
+        "lastMessageSenderUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "unreadCountByOwner": { "type": "number" },
+        "unreadCountByFinder": { "type": "number" },
+        "ownerSharedContact": { "type": "string", "maxLength": 160 },
+        "finderSharedContact": { "type": "string", "maxLength": 160 },
+        "escalatedForHumanReview": { "type": "boolean" },
+        "blockedByUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "blockedAt": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "matchId",
+        "lostReportId",
+        "foundReportId",
+        "lostOwnerUid",
+        "foundOwnerUid",
+        "participants",
+        "itemTitle",
+        "status",
+        "lastMessagePreview",
+        "lastMessageAt",
+        "lastMessageSenderUid",
+        "unreadCountByOwner",
+        "unreadCountByFinder",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SafetyReportRecord": {
+      "title": "SafetyReportRecord",
+      "description": "Immutable moderation report submitted by a conversation participant for inappropriate behavior or safety concerns.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "conversationId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "matchId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reporterUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reportedUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reporterRole": { "type": "string", "enum": ["owner", "finder"] },
+        "reason": {
+          "type": "string",
+          "enum": [
+            "harassment",
+            "spam",
+            "scam_or_fraud",
+            "inappropriate_content",
+            "safety_concern",
+            "other"
+          ]
+        },
+        "details": { "type": "string", "minLength": 5, "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "conversationId",
+        "matchId",
+        "reporterUid",
+        "reportedUid",
+        "reporterRole",
+        "reason",
+        "details",
+        "createdAt"
+      ]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Real-time anonymous message inside a match conversation subcollection.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "conversationId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "matchId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderRole": { "type": "string", "enum": ["owner", "finder"] },
+        "kind": { "type": "string", "enum": ["chat", "ownership_question", "ownership_response", "system"] },
+        "text": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "deliveryStatus": { "type": "string", "enum": ["sending", "sent", "delivered", "read", "queued"] },
+        "readBy": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "conversationId",
+        "matchId",
+        "senderUid",
+        "senderRole",
+        "kind",
+        "text",
+        "deliveryStatus",
+        "readBy",
+        "createdAt"
+      ]
+    },
+    "MeetingProposal": {
+      "title": "MeetingProposal",
+      "description": "Public handover meeting proposal requiring mutual agreement after ownership is confirmed.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "conversationId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "matchId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "proposedByUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "proposedByRole": { "type": "string", "enum": ["owner", "finder"] },
+        "location": { "type": "string", "minLength": 3, "maxLength": 200 },
+        "scheduledDate": { "type": "string", "maxLength": 20, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "scheduledTime": { "type": "string", "maxLength": 10, "pattern": "^\\d{2}:\\d{2}$" },
+        "notes": { "type": "string", "maxLength": 300 },
+        "status": {
+          "type": "string",
+          "enum": ["proposed", "accepted", "declined", "rescheduled", "confirmed", "cancelled"]
+        },
+        "ownerAccepted": { "type": "boolean" },
+        "finderAccepted": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "conversationId",
+        "matchId",
+        "proposedByUid",
+        "proposedByRole",
+        "location",
+        "scheduledDate",
+        "scheduledTime",
+        "notes",
+        "status",
+        "ownerAccepted",
+        "finderAccepted",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "VerificationRecord": {
+      "title": "VerificationRecord",
+      "description": "Ownership challenge questions, encrypted verification rubric, claimant responses, AI verdict, and human confirmation state.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "matchId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "claimantUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "responderUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "participants": { "type": "array" },
+        "questions": { "type": "array" },
+        "sealedRubric": { "type": "string", "maxLength": 4000 },
+        "submittedAnswers": { "type": "array" },
+        "aiVerdict": { "type": "string", "enum": ["pending", "verified", "rejected"] },
+        "aiRationale": { "type": "string", "maxLength": 1000 },
+        "humanConfirmed": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "matchId",
+        "claimantUid",
+        "responderUid",
+        "participants",
+        "questions",
+        "sealedRubric",
+        "submittedAnswers",
+        "aiVerdict",
+        "aiRationale",
+        "humanConfirmed",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "RecoveryRecord": {
+      "title": "RecoveryRecord",
+      "description": "Independent Recovery lifecycle document keyed by matchId tracking ownership verification, handover arrangement, and dual physical return confirmations.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "matchId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "lostReportId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "foundReportId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "lostOwnerUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "foundOwnerUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "participants": { "type": "array" },
+        "status": {
+          "type": "string",
+          "enum": [
+            "Pending Verification",
+            "Ownership Verified",
+            "Handover Arranged",
+            "Successfully Recovered"
+          ]
+        },
+        "ownershipVerifiedAt": { "type": "string", "maxLength": 40 },
+        "meetingLocation": { "type": "string", "maxLength": 200 },
+        "meetingDateTime": { "type": "string", "maxLength": 60 },
+        "finderHandoverConfirmed": { "type": "boolean" },
+        "finderHandoverConfirmedAt": { "type": "string", "maxLength": 40 },
+        "ownerReceiptConfirmed": { "type": "boolean" },
+        "ownerReceiptConfirmedAt": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "matchId",
+        "lostReportId",
+        "foundReportId",
+        "lostOwnerUid",
+        "foundOwnerUid",
+        "participants",
+        "status",
+        "finderHandoverConfirmed",
+        "ownerReceiptConfirmed",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "NotificationItem": {
+      "title": "NotificationItem",
+      "description": "Privacy-safe persistent notification sent to a participant across all matching, contact request, messaging, verification, meeting, and recovery events.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "recipientUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "type": {
+          "type": "string",
+          "enum": [
+            "match_found",
+            "contact_requested",
+            "contact_accepted",
+            "contact_declined",
+            "contact_cancelled",
+            "conversation_blocked",
+            "new_message",
+            "ownership_question_received",
+            "ownership_info_submitted",
+            "ownership_confirmed",
+            "more_info_requested",
+            "ownership_rejected",
+            "meeting_proposed",
+            "meeting_accepted",
+            "meeting_confirmed",
+            "meeting_rescheduled",
+            "handover_confirmed",
+            "recovery_completed",
+            "verification_requested",
+            "verification_updated",
+            "recovery_updated"
+          ]
+        },
+        "title": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "message": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "relatedMatchId": { "type": "string", "maxLength": 128 },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "recipientUid",
+        "senderUid",
+        "type",
+        "title",
+        "message",
+        "relatedMatchId",
+        "read",
+        "createdAt"
+      ]
+    },
+    "AgentLog": {
+      "title": "AgentLog",
+      "description": "Sanitized audit trail of backend multi-agent executions. Never stores private item secrets or PII.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "agent": {
+          "type": "string",
+          "enum": [
+            "VISION_AGENT",
+            "MATCHING_AGENT",
+            "VERIFICATION_AGENT",
+            "NOTIFICATION_AGENT",
+            "RECOVERY_AGENT"
+          ]
+        },
+        "action": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "status": { "type": "string", "enum": ["started", "completed", "failed"] },
+        "summary": { "type": "string", "maxLength": 400 },
+        "relatedId": { "type": "string", "maxLength": 128 },
+        "durationMs": { "type": "number" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "ownerUid",
+        "agent",
+        "action",
+        "status",
+        "summary",
+        "relatedId",
+        "durationMs",
+        "timestamp"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Authenticated user profile documents."
+    },
+    "/users/{userId}/devices/{deviceId}": {
+      "schema": { "$ref": "#/entities/UserDeviceToken" },
+      "description": "Owner-only Firebase Cloud Messaging (FCM) device token registrations."
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/ItemReport" },
+      "description": "Public-safe lost and found item reports with privacy-coarsened geohash coordinates."
+    },
+    "/reports/{reportId}/private/secret": {
+      "schema": { "$ref": "#/entities/PrivateReportSecret" },
+      "description": "Owner-isolated private identifying characteristics and optional exact private coordinates."
+    },
+    "/matches/{matchId}": {
+      "schema": { "$ref": "#/entities/MatchRecord" },
+      "description": "Weighted matches linking lost and found reports with separated Match, Contact Request, Conversation, and Recovery lifecycles."
+    },
+    "/contactRequests/{requestId}": {
+      "schema": { "$ref": "#/entities/ContactRequestRecord" },
+      "description": "Participant-scoped contact requests keyed by matchId to enforce one request per match and finder approval before messaging."
+    },
+    "/conversations/{conversationId}": {
+      "schema": { "$ref": "#/entities/ConversationRecord" },
+      "description": "Participant-scoped anonymous conversations keyed by matchId, created strictly upon contact request acceptance."
+    },
+    "/conversations/{conversationId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Real-time private messages for an active match conversation."
+    },
+    "/conversations/{conversationId}/meetings/{proposalId}": {
+      "schema": { "$ref": "#/entities/MeetingProposal" },
+      "description": "Handover meeting proposals requiring mutual agreement after ownership confirmation."
+    },
+    "/safetyReports/{reportId}": {
+      "schema": { "$ref": "#/entities/SafetyReportRecord" },
+      "description": "Immutable participant safety and moderation reports."
+    },
+    "/recoveries/{recoveryId}": {
+      "schema": { "$ref": "#/entities/RecoveryRecord" },
+      "description": "Independent Recovery lifecycle records keyed by matchId requiring dual confirmation to complete."
+    },
+    "/verifications/{verificationId}": {
+      "schema": { "$ref": "#/entities/VerificationRecord" },
+      "description": "Ownership verification sessions with encrypted server rubric and human confirmation."
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/NotificationItem" },
+      "description": "User-scoped persistent in-app notifications."
+    },
+    "/agentLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AgentLog" },
+      "description": "Sanitized multi-agent execution logs."
+    }
+  }
+}

@@ -1,0 +1,19 @@
+# FINDR AI Crawler Policy
+# Only public landing pages are indexable. All workspace, messaging, API, and
+# user-specific routes are disallowed to protect user privacy.
+
+User-agent: *
+Allow: /
+Disallow: /dashboard
+Disallow: /workspace
+Disallow: /messages
+Disallow: /notifications
+Disallow: /matches
+Disallow: /recovery
+Disallow: /report-lost
+Disallow: /report-found
+Disallow: /account
+Disallow: /api/
+
+# Replace the placeholder domain below with your deployed APP_URL before production launch.
+Sitemap: https://your-findr-domain.example/sitemap.xml

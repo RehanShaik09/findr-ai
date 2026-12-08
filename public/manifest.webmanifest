@@ -1,0 +1,17 @@
+{
+  "name": "FINDR AI — The Lost & Found Detective",
+  "short_name": "FINDR AI",
+  "description": "Privacy-first AI Lost & Found network connecting lost belongings with found-item reports using vision analysis, geographic matching, private chat verification, and dual-confirmed handover.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#F7F6F2",
+  "theme_color": "#191919",
+  "icons": [
+    {
+      "src": "/favicon.ico",
+      "sizes": "48x48",
+      "type": "image/x-icon"
+    }
+  ]
+}

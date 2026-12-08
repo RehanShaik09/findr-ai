@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  FINDR AI Public Sitemap
+  Replace https://your-findr-domain.example with your deployed production APP_URL
+  before submitting to search engines. Private workspace, messages, notifications,
+  account, and API routes are intentionally excluded.
+-->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://your-findr-domain.example/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+</urlset>

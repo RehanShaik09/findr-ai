@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FINDR AI — The Lost &amp; Found Detective</title>
+    <meta
+      name="description"
+      content="Report a missing item or something you found. FINDR AI connects lost belongings with found reports using vision analysis, geographic matching, and private ownership verification."
+    />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#F7F6F2" />
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="FINDR AI" />
+    <meta property="og:title" content="FINDR AI — The Lost & Found Detective" />
+    <meta
+      property="og:description"
+      content="Report a missing item or something you found. FINDR AI helps reconnect belongings with their owners privately and safely."
+    />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="FINDR AI — The Lost & Found Detective" />
+    <meta
+      name="twitter:description"
+      content="Report a missing item or something you found. FINDR AI helps reconnect belongings with their owners privately and safely."
+    />
+
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+
+    <!-- Dynamic canonical & og:url resolution based on active deployment origin -->
+    <script>
+      (function () {
+        if (typeof window === 'undefined' || !window.location) return;
+        var canonicalHref = window.location.origin + window.location.pathname;
+        var link = document.createElement('link');
+        link.setAttribute('rel', 'canonical');
+        link.setAttribute('href', canonicalHref);
+        document.head.appendChild(link);
+
+        var ogUrl = document.createElement('meta');
+        ogUrl.setAttribute('property', 'og:url');
+        ogUrl.setAttribute('content', canonicalHref);
+        document.head.appendChild(ogUrl);
+      })();
+    </script>
+
+    <!-- Schema.org WebApplication Structured Data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "FINDR AI — The Lost & Found Detective",
+        "alternateName": "FINDR",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "All",
+        "description": "An intelligent multi-agent Lost & Found recovery network connecting lost belongings with found-item reports using Gemini vision analysis, transparent weighted matching, and private ownership verification.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      }
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-[#F7F6F2] text-[#191919] antialiased selection:bg-[#C66A42]/20 selection:text-[#191919]">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

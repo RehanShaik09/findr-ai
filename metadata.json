@@ -1,0 +1,6 @@
+{
+  "name": "FINDR AI — The Lost & Found Detective",
+  "description": "An intelligent multi-agent Lost & Found recovery network connecting lost belongings with found-item reports using Gemini vision analysis, transparent weighted matching, and private ownership verification.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
