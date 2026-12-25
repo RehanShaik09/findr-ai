@@ -1,6 +1,6 @@
 # FINDR AI — The Lost & Found Detective
 
-![FINDR AI animated banner](https://raw.githubusercontent.com/RehanShaik09/findr-ai/main/assets/readme-banner.svg)
+![FINDR AI animated banner](https://raw.githubusercontent.com/RehanShaik09/findr-ai/main/assets/readme-banner.svg?v=20261226)
 
 <div align="center">
 
