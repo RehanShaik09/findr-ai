@@ -1,6 +1,6 @@
 # FINDR AI — The Lost & Found Detective
 
-![FINDR AI animated banner](https://capsule-render.vercel.app/api?type=waving&color=0:0B1220,45:0F766E,100:2DD4BF&height=230&section=header&text=FINDR%20AI&fontSize=66&fontColor=F8FAFC&fontAlignY=38&desc=THE%20LOST%20%26%20FOUND%20DETECTIVE&descAlignY=59&descSize=17&animation=fadeIn)
+![FINDR AI animated banner](https://raw.githubusercontent.com/RehanShaik09/findr-ai/main/assets/readme-banner.svg)
 
 <div align="center">
 
