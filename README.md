@@ -1,5 +1,14 @@
 # FINDR AI — The Lost & Found Detective
 
+![FINDR AI animated banner](https://capsule-render.vercel.app/api?type=waving&color=0:0B1220,45:0F766E,100:2DD4BF&height=230&section=header&text=FINDR%20AI&fontSize=66&fontColor=F8FAFC&fontAlignY=38&desc=THE%20LOST%20%26%20FOUND%20DETECTIVE&descAlignY=59&descSize=17&animation=fadeIn)
+
+<div align="center">
+
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=18&duration=2600&pause=900&color=5EEAD4&center=true&vCenter=true&width=760&lines=Lost+something%3F+Let+AI+help+you+find+it.;Multimodal+matching.+Privacy-first+recovery.;AI+assists.+Humans+verify.+People+reconnect." alt="FINDR AI typing animation" />
+
+</div>
+
+
 <div align="center">
 
 ### A privacy-first, AI-assisted Lost & Found recovery platform
