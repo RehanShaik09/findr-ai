@@ -2,6 +2,8 @@
 
 ![FINDR AI animated banner](https://raw.githubusercontent.com/RehanShaik09/findr-ai/main/assets/readme-banner.svg?v=20261226)
 
+[![FINDR AI CI](https://github.com/RehanShaik09/findr-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/RehanShaik09/findr-ai/actions/workflows/ci.yml)
+
 <div align="center">
 
 <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=18&duration=2600&pause=900&color=5EEAD4&center=true&vCenter=true&width=760&lines=Lost+something%3F+Let+AI+help+you+find+it.;Multimodal+matching.+Privacy-first+recovery.;AI+assists.+Humans+verify.+People+reconnect." alt="FINDR AI typing animation" />
