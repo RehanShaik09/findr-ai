@@ -1,6 +1,43 @@
 # FINDR AI — The Lost & Found Detective
 
-A privacy-first, AI-assisted Lost & Found recovery network that reconnects lost belongings with found-item submissions using multimodal image analysis, geohash-indexed prefiltering, transparent weighted matching, anonymous in-app messaging, finder-led ownership verification, and dual-confirmed physical handover.
+<div align="center">
+
+### A privacy-first, AI-assisted Lost & Found recovery platform
+
+[![React](https://img.shields.io/badge/React-19-149ECA?logo=react&logoColor=white)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-7-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Node.js](https://img.shields.io/badge/Node.js-Express-339933?logo=nodedotjs&logoColor=white)](https://nodejs.org/)
+[![Firebase](https://img.shields.io/badge/Database-Firebase-FFCA28?logo=firebase&logoColor=222)](https://firebase.google.com/)
+[![Gemini](https://img.shields.io/badge/AI-Google_Gemini-8E75B2?logo=googlegemini&logoColor=white)](https://ai.google.dev/)
+
+</div>
+
+FINDR AI is designed to reconnect lost belongings with found-item submissions through image understanding, location-aware candidate discovery, and a guided recovery workflow. It combines deterministic matching logic with multimodal AI while keeping private ownership evidence away from public reports.
+
+**The key principle:** AI can help people discover a possible match, but people remain responsible for verifying ownership and confirming the physical handover.
+
+---
+
+## Project at a glance
+
+| Area | What FINDR AI does |
+| --- | --- |
+| Reporting | Guides people through lost-item and found-item submissions with optional photos |
+| Discovery | Narrows possible matches using category, time, location, and text signals |
+| Image intelligence | Uses Gemini to extract and compare visible item characteristics |
+| Privacy | Separates public report information from private ownership clues |
+| Communication | Lets owners and finders communicate through role-based conversations |
+| Verification | Supports finder-led ownership checks and human review |
+| Recovery | Coordinates a proposed meeting and requires both parties to confirm handover |
+
+### The recovery journey
+
+1. **Report:** someone submits a lost item or a found item, with photos and relevant details.
+2. **Discover:** deterministic filters shortlist plausible opposite-type reports.
+3. **Compare:** Gemini analyses shortlisted candidates and contributes to an explainable match score; heuristic matching remains available as a fallback.
+4. **Connect privately:** the owner can request contact without exposing either person's personal contact details publicly.
+5. **Verify:** the finder asks questions based on private item characteristics and makes the ownership decision.
+6. **Return:** after verification, the parties can coordinate a meeting. The recovery is complete only after both sides confirm the handover.
 
 ---
 
@@ -206,5 +243,5 @@ See [evaluation/KNOWN_LIMITATIONS.md](evaluation/KNOWN_LIMITATIONS.md) for the c
 
 ## License & Project Status
 
-- **Status**: Active production-ready prototype (PromptWars PS01 — FINDR AI).
+- **Status**: Hackathon prototype with the core reporting, matching, messaging, verification, and recovery workflows implemented and covered by automated tests. Live external integrations require the corresponding Firebase, Cloudinary, and Gemini credentials; review the Known Limitations document before treating it as a production service.
 - **License**: Proprietary / Hackathon Evaluation Project (no public open-source license file currently attached; add a `LICENSE` file before public redistribution).
